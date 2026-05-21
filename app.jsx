@@ -114,13 +114,13 @@ function PrototypApp() {
 function OnboardingNavigator({ step, onNext, onBack, onSkipToApp }) {
   const screens = [
     () => <ScreenOnbWelcome onNext={onNext} />,
-    () => <ScreenOnbStory />,
-    () => <ScreenOnbLanguage />,
-    () => <ScreenOnbTheme />,
-    () => <ScreenOnbAccount />,
-    () => <ScreenOnbAddress />,
-    () => <ScreenOnbPricing />,
-    () => <ScreenOnbDone />,
+    () => <ScreenOnbStory onNext={onNext} />,
+    () => <ScreenOnbLanguage onNext={onNext} />,
+    () => <ScreenOnbTheme onNext={onNext} />,
+    () => <ScreenOnbAccount onNext={onNext} />,
+    () => <ScreenOnbAddress onNext={onNext} />,
+    () => <ScreenOnbPricing onNext={onNext} />,
+    () => <ScreenOnbDone onNext={onNext} />,
   ];
 
   return (

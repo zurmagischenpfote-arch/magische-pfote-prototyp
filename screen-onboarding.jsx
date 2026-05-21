@@ -11,7 +11,7 @@
 //   8  Fertig — los geht's
 
 // ─── Gemeinsame Hülle ───────────────────────────────────────────
-function OnbShell({ step, total = 7, onBack, onSkip, children, footer, scrollable = true }) {
+function OnbShell({ step, total = 7, onBack, onSkip, onNext, children, footer, scrollable = true }) {
   return (
     <div className="phone-screen onb-bg" data-no-tabbar="true" data-screen-label={`Onboarding ${String(step).padStart(2,'0')}`}>
       {/* Top bar: back + progress + skip */}
@@ -19,7 +19,7 @@ function OnbShell({ step, total = 7, onBack, onSkip, children, footer, scrollabl
         position: 'absolute', top: 52, left: 0, right: 0, zIndex: 5,
         padding: '12px 22px', display: 'flex', alignItems: 'center', gap: 12,
       }}>
-        <button className="icon-btn" style={{ width: 34, height: 34, borderRadius: 17, opacity: onBack ? 1 : 0, pointerEvents: onBack ? 'auto' : 'none' }}>
+        <button className="icon-btn" onClick={onBack} style={{ width: 34, height: 34, borderRadius: 17, opacity: onBack ? 1 : 0, pointerEvents: onBack ? 'auto' : 'none' }}>
           <Icon name="chevron" size={14} style={{ transform: 'scaleX(-1)' }} />
         </button>
         <div className="onb-dots" style={{ flex: 1, justifyContent: 'center' }}>
@@ -27,7 +27,7 @@ function OnbShell({ step, total = 7, onBack, onSkip, children, footer, scrollabl
             <span key={i} data-active={i + 1 === step} />
           ))}
         </div>
-        <button style={{
+        <button onClick={onSkip} style={{
           background: 'none', border: 'none', cursor: 'pointer',
           color: 'var(--ink-soft)', fontSize: 12, fontWeight: 600,
           letterSpacing: '0.04em', textTransform: 'uppercase',
@@ -46,12 +46,13 @@ function OnbShell({ step, total = 7, onBack, onSkip, children, footer, scrollabl
 
       {/* Footer / primary action */}
       {footer && (
-        <div style={{
+        <div onClick={onNext} style={{
           position: 'absolute', left: 0, right: 0, bottom: 0,
           padding: '14px 22px 28px',
           background: 'linear-gradient(180deg, rgba(250,245,238,0) 0%, rgba(250,245,238,0.85) 35%, var(--paper) 70%)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
+          cursor: 'pointer',
         }}>
           {footer}
         </div>
@@ -175,7 +176,7 @@ function ScreenOnbWelcome({ onNext }) {
 }
 
 // ─── 02 · Story / Features ──────────────────────────────────────
-function ScreenOnbStory() {
+function ScreenOnbStory({ onNext }) {
   const features = [
     { icon: 'calendar',  title: 'Termine im Griff',
       copy: 'Alle Gassi-Runden, Hausbesuche und Tierarzt-Termine auf einen Blick — mit Erinnerung für Medikamente.',
@@ -204,6 +205,7 @@ function ScreenOnbStory() {
     <OnbShell
       step={1}
       onSkip
+      onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
           Weiter <Icon name="arrow-right" size={16} color="currentColor" />
@@ -262,7 +264,7 @@ function ScreenOnbStory() {
 }
 
 // ─── 03 · Sprache ───────────────────────────────────────────────
-function ScreenOnbLanguage() {
+function ScreenOnbLanguage({ onNext }) {
   const langs = [
     { code: 'de', flag: '🇩🇪', name: 'Deutsch',    sub: 'Deutschland' },
     { code: 'en', flag: '🇬🇧', name: 'English',    sub: 'United Kingdom' },
@@ -278,6 +280,7 @@ function ScreenOnbLanguage() {
     <OnbShell
       step={2}
       onBack
+      onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
           Weiter <Icon name="arrow-right" size={16} color="currentColor" />
@@ -318,7 +321,7 @@ function ScreenOnbLanguage() {
 }
 
 // ─── 04 · Farbthema ─────────────────────────────────────────────
-function ScreenOnbTheme() {
+function ScreenOnbTheme({ onNext }) {
   const themes = [
     { id: 'plum',     label: 'Warm Plum',     sub: 'Editorial, gemütlich',  swatches: ['#4D2235', '#FAF5EE', '#C97B5C', '#8FA68E'] },
     { id: 'sage',     label: 'Forest Sage',   sub: 'Erdig, ruhig',          swatches: ['#2F4538', '#F2F0E7', '#C19B6C', '#A66A4C'] },
@@ -331,6 +334,7 @@ function ScreenOnbTheme() {
     <OnbShell
       step={3}
       onBack
+      onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
           Weiter <Icon name="arrow-right" size={16} color="currentColor" />
@@ -411,11 +415,12 @@ function ScreenOnbTheme() {
 }
 
 // ─── 05 · Account anlegen ───────────────────────────────────────
-function ScreenOnbAccount() {
+function ScreenOnbAccount({ onNext }) {
   return (
     <OnbShell
       step={4}
       onBack
+      onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
           Konto anlegen <Icon name="arrow-right" size={16} color="currentColor" />
@@ -474,11 +479,12 @@ function ScreenOnbAccount() {
 }
 
 // ─── 06 · Adresse ───────────────────────────────────────────────
-function ScreenOnbAddress() {
+function ScreenOnbAddress({ onNext }) {
   return (
     <OnbShell
       step={5}
       onBack
+      onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
           Weiter <Icon name="arrow-right" size={16} color="currentColor" />
@@ -546,7 +552,7 @@ function ScreenOnbAddress() {
 }
 
 // ─── 07 · Preismodell ───────────────────────────────────────────
-function ScreenOnbPricing() {
+function ScreenOnbPricing({ onNext }) {
   const services = [
     { id: 'gassi',      icon: 'walk',  label: 'Gassi gehen',  dur: 60, price: 24 },
     { id: 'haus',       icon: 'home',  label: 'Hausbesuch',   dur: 30, price: 18 },
@@ -566,6 +572,7 @@ function ScreenOnbPricing() {
     <OnbShell
       step={6}
       onBack
+      onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
           Weiter <Icon name="arrow-right" size={16} color="currentColor" />
@@ -723,7 +730,7 @@ function ScreenOnbPricing() {
 }
 
 // ─── 08 · Fertig ────────────────────────────────────────────────
-function ScreenOnbDone() {
+function ScreenOnbDone({ onNext }) {
   return (
     <div className="phone-screen onb-bg" data-no-tabbar="true" data-screen-label="Onboarding 08 Fertig" style={{ overflow: 'hidden' }}>
       {/* Confetti / sparkle constellation */}
@@ -807,7 +814,7 @@ function ScreenOnbDone() {
         position: 'absolute', left: 0, right: 0, bottom: 0,
         padding: '24px 32px 38px', animationDelay: '0.8s',
       }}>
-        <button className="btn btn--plum btn--block" style={{
+        <button className="btn btn--plum btn--block" onClick={onNext} style={{
           height: 56, fontSize: 16,
           boxShadow: '0 12px 28px rgba(77,34,53,0.32)',
         }}>
