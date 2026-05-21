@@ -19,7 +19,7 @@ function OnbShell({ step, total = 7, onBack, onSkip, onNext, children, footer, s
         position: 'absolute', top: 52, left: 0, right: 0, zIndex: 5,
         padding: '12px 22px', display: 'flex', alignItems: 'center', gap: 12,
       }}>
-        <button className="icon-btn" onClick={onBack} style={{ width: 34, height: 34, borderRadius: 17, opacity: onBack ? 1 : 0, pointerEvents: onBack ? 'auto' : 'none' }}>
+        <button className="icon-btn" onClick={typeof onBack === 'function' ? onBack : undefined} style={{ width: 34, height: 34, borderRadius: 17, opacity: onBack ? 1 : 0, pointerEvents: onBack ? 'auto' : 'none' }}>
           <Icon name="chevron" size={14} style={{ transform: 'scaleX(-1)' }} />
         </button>
         <div className="onb-dots" style={{ flex: 1, justifyContent: 'center' }}>
@@ -27,7 +27,7 @@ function OnbShell({ step, total = 7, onBack, onSkip, onNext, children, footer, s
             <span key={i} data-active={i + 1 === step} />
           ))}
         </div>
-        <button onClick={onSkip} style={{
+        <button onClick={typeof onSkip === 'function' ? onSkip : undefined} style={{
           background: 'none', border: 'none', cursor: 'pointer',
           color: 'var(--ink-soft)', fontSize: 12, fontWeight: 600,
           letterSpacing: '0.04em', textTransform: 'uppercase',
@@ -46,7 +46,7 @@ function OnbShell({ step, total = 7, onBack, onSkip, onNext, children, footer, s
 
       {/* Footer / primary action */}
       {footer && (
-        <div onClick={onNext} style={{
+        <div onClick={typeof onNext === 'function' ? onNext : undefined} style={{
           position: 'absolute', left: 0, right: 0, bottom: 0,
           padding: '14px 22px 28px',
           background: 'linear-gradient(180deg, rgba(250,245,238,0) 0%, rgba(250,245,238,0.85) 35%, var(--paper) 70%)',
@@ -176,7 +176,7 @@ function ScreenOnbWelcome({ onNext }) {
 }
 
 // ─── 02 · Story / Features ──────────────────────────────────────
-function ScreenOnbStory({ onNext }) {
+function ScreenOnbStory({ onNext, onSkip }) {
   const features = [
     { icon: 'calendar',  title: 'Termine im Griff',
       copy: 'Alle Gassi-Runden, Hausbesuche und Tierarzt-Termine auf einen Blick — mit Erinnerung für Medikamente.',
@@ -204,7 +204,7 @@ function ScreenOnbStory({ onNext }) {
   return (
     <OnbShell
       step={1}
-      onSkip
+      onSkip={onSkip}
       onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
@@ -264,7 +264,7 @@ function ScreenOnbStory({ onNext }) {
 }
 
 // ─── 03 · Sprache ───────────────────────────────────────────────
-function ScreenOnbLanguage({ onNext }) {
+function ScreenOnbLanguage({ onNext, onBack }) {
   const langs = [
     { code: 'de', flag: '🇩🇪', name: 'Deutsch',    sub: 'Deutschland' },
     { code: 'en', flag: '🇬🇧', name: 'English',    sub: 'United Kingdom' },
@@ -279,7 +279,7 @@ function ScreenOnbLanguage({ onNext }) {
   return (
     <OnbShell
       step={2}
-      onBack
+      onBack={onBack}
       onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
@@ -321,19 +321,19 @@ function ScreenOnbLanguage({ onNext }) {
 }
 
 // ─── 04 · Farbthema ─────────────────────────────────────────────
-function ScreenOnbTheme({ onNext }) {
+function ScreenOnbTheme({ onNext, onBack, theme, onChangeTheme }) {
   const themes = [
     { id: 'plum',     label: 'Warm Plum',     sub: 'Editorial, gemütlich',  swatches: ['#4D2235', '#FAF5EE', '#C97B5C', '#8FA68E'] },
     { id: 'sage',     label: 'Forest Sage',   sub: 'Erdig, ruhig',          swatches: ['#2F4538', '#F2F0E7', '#C19B6C', '#A66A4C'] },
     { id: 'rose',     label: 'Soft Rosé',     sub: 'Sanft, einladend',      swatches: ['#7A3344', '#FBF4F2', '#D88A8A', '#A89684'] },
     { id: 'midnight', label: 'Midnight Cream',sub: 'Modern, kontrastreich', swatches: ['#1C2438', '#F4EFE3', '#E0A458', '#5C8270'] },
   ];
-  const selected = 'plum';
+  const selected = theme || 'plum';
 
   return (
     <OnbShell
       step={3}
-      onBack
+      onBack={onBack}
       onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
@@ -352,6 +352,7 @@ function ScreenOnbTheme({ onNext }) {
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
           {themes.map(t => (
             <button key={t.id} className="onb-option" data-selected={t.id === selected}
+              onClick={() => onChangeTheme?.(t.id)}
               style={{ flexDirection: 'column', alignItems: 'stretch', padding: 0, overflow: 'hidden', minHeight: 188 }}>
               {/* Mini-Vorschau */}
               <div style={{
@@ -415,11 +416,11 @@ function ScreenOnbTheme({ onNext }) {
 }
 
 // ─── 05 · Account anlegen ───────────────────────────────────────
-function ScreenOnbAccount({ onNext }) {
+function ScreenOnbAccount({ onNext, onBack }) {
   return (
     <OnbShell
       step={4}
-      onBack
+      onBack={onBack}
       onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
@@ -479,11 +480,11 @@ function ScreenOnbAccount({ onNext }) {
 }
 
 // ─── 06 · Adresse ───────────────────────────────────────────────
-function ScreenOnbAddress({ onNext }) {
+function ScreenOnbAddress({ onNext, onBack }) {
   return (
     <OnbShell
       step={5}
-      onBack
+      onBack={onBack}
       onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>
@@ -552,7 +553,7 @@ function ScreenOnbAddress({ onNext }) {
 }
 
 // ─── 07 · Preismodell ───────────────────────────────────────────
-function ScreenOnbPricing({ onNext }) {
+function ScreenOnbPricing({ onNext, onBack }) {
   const services = [
     { id: 'gassi',      icon: 'walk',  label: 'Gassi gehen',  dur: 60, price: 24 },
     { id: 'haus',       icon: 'home',  label: 'Hausbesuch',   dur: 30, price: 18 },
@@ -571,7 +572,7 @@ function ScreenOnbPricing({ onNext }) {
   return (
     <OnbShell
       step={6}
-      onBack
+      onBack={onBack}
       onNext={onNext}
       footer={
         <button className="btn btn--plum btn--block" style={{ height: 52 }}>

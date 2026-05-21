@@ -11,6 +11,9 @@ function ScreenHeute() {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 22px 0' }}>
           <BrandMark />
           <div style={{ display: 'flex', gap: 10 }}>
+            <button className="icon-btn" data-action="settings">
+              <Icon name="settings" size={18} />
+            </button>
             <button className="icon-btn">
               <Icon name="bell" size={18} />
             </button>

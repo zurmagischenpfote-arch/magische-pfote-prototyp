@@ -11,12 +11,44 @@ const PALETTES = {
     },
     canvas: "#FAF5EE",
   },
+  sage: {
+    vars: {
+      "--ink": "#1A2318", "--ink-soft": "#4E5D4A", "--ink-mute": "#8A957E",
+      "--paper": "#F2F0E7", "--paper-warm": "#E8E5D8", "--paper-card": "#FAFAF5",
+      "--plum": "#2F4538", "--plum-deep": "#1A2B20", "--plum-soft": "#5A7A62",
+      "--rose": "#D4C9B0", "--rose-bg": "#EAE4D4", "--terracotta": "#A66A4C",
+      "--sage": "#6B8F6B", "--gold": "#C19B6C", "--line": "#D6D2C4", "--line-soft": "#E4E0D4",
+    },
+    canvas: "#F2F0E7",
+  },
+  rose: {
+    vars: {
+      "--ink": "#2A1418", "--ink-soft": "#6B4A52", "--ink-mute": "#A68A90",
+      "--paper": "#FBF4F2", "--paper-warm": "#F5EAE6", "--paper-card": "#FFFCFB",
+      "--plum": "#7A3344", "--plum-deep": "#4A1C28", "--plum-soft": "#B06878",
+      "--rose": "#E8C0C0", "--rose-bg": "#F7E0E0", "--terracotta": "#D88A8A",
+      "--sage": "#A89684", "--gold": "#C9A080", "--line": "#E8D8D4", "--line-soft": "#F0E4E0",
+    },
+    canvas: "#FBF4F2",
+  },
+  midnight: {
+    vars: {
+      "--ink": "#E8E0D0", "--ink-soft": "#B0A898", "--ink-mute": "#7A7468",
+      "--paper": "#1C2438", "--paper-warm": "#242E44", "--paper-card": "#2A3550",
+      "--plum": "#E0A458", "--plum-deep": "#C88A3C", "--plum-soft": "#E8BC78",
+      "--rose": "#3A4560", "--rose-bg": "#2E3A52", "--terracotta": "#E0A458",
+      "--sage": "#5C8270", "--gold": "#E0A458", "--line": "#344058", "--line-soft": "#2E3A50",
+    },
+    canvas: "#1C2438",
+  },
 };
 
-function applyPalette() {
-  const p = PALETTES.plum;
+function applyPalette(id) {
+  const p = PALETTES[id] || PALETTES.plum;
   const root = document.documentElement;
   Object.entries(p.vars).forEach(([k, v]) => root.style.setProperty(k, v));
+  document.body.style.background = p.canvas;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', p.canvas);
 }
 
 function PrototypApp() {
@@ -24,8 +56,10 @@ function PrototypApp() {
   const [onbStep, setOnbStep] = React.useState(0);
   const [overlay, setOverlay] = React.useState(null);
   const [history, setHistory] = React.useState([]);
+  const [theme, setTheme] = React.useState('plum');
 
-  React.useEffect(() => { applyPalette(); }, []);
+  const changeTheme = (id) => { setTheme(id); applyPalette(id); };
+  React.useEffect(() => { applyPalette(theme); }, []);
 
   const navigate = (target) => {
     setHistory(h => [...h, screen]);
@@ -75,6 +109,8 @@ function PrototypApp() {
         onNext={nextOnb}
         onBack={prevOnb}
         onSkipToApp={() => navigate('heute')}
+        theme={theme}
+        onChangeTheme={changeTheme}
       />
     );
   }
@@ -101,7 +137,7 @@ function PrototypApp() {
       {screen === 'route' && <ScreenRoute />}
       {screen === 'rechnung' && <ScreenRechnungNav onBack={goBack} />}
       {screen === 'steuer' && <ScreenSteuer />}
-      {screen === 'einstellungen' && <ScreenEinstellungenNav onBack={goBack} />}
+      {screen === 'einstellungen' && <ScreenEinstellungenNav onBack={goBack} theme={theme} onChangeTheme={changeTheme} />}
 
       {!overlay && screen !== 'tierprofil' && screen !== 'einstellungen' && (
         <Tabbar active={screen} onChange={onTabChange} />
@@ -111,15 +147,15 @@ function PrototypApp() {
 }
 
 // === Onboarding Navigator ===
-function OnboardingNavigator({ step, onNext, onBack, onSkipToApp }) {
+function OnboardingNavigator({ step, onNext, onBack, onSkipToApp, theme, onChangeTheme }) {
   const screens = [
     () => <ScreenOnbWelcome onNext={onNext} />,
-    () => <ScreenOnbStory onNext={onNext} />,
-    () => <ScreenOnbLanguage onNext={onNext} />,
-    () => <ScreenOnbTheme onNext={onNext} />,
-    () => <ScreenOnbAccount onNext={onNext} />,
-    () => <ScreenOnbAddress onNext={onNext} />,
-    () => <ScreenOnbPricing onNext={onNext} />,
+    () => <ScreenOnbStory onNext={onNext} onSkip={onSkipToApp} />,
+    () => <ScreenOnbLanguage onNext={onNext} onBack={onBack} />,
+    () => <ScreenOnbTheme onNext={onNext} onBack={onBack} theme={theme} onChangeTheme={onChangeTheme} />,
+    () => <ScreenOnbAccount onNext={onNext} onBack={onBack} />,
+    () => <ScreenOnbAddress onNext={onNext} onBack={onBack} />,
+    () => <ScreenOnbPricing onNext={onNext} onBack={onBack} />,
     () => <ScreenOnbDone onNext={onNext} />,
   ];
 
@@ -165,8 +201,8 @@ function ScreenHeuteNav({ onSettings, onAddTerpin }) {
     <div style={{ width: '100%', height: '100%' }} onClick={(e) => {
       const t = e.target.closest('button, .icon-btn');
       if (t) {
-        const text = t.textContent || '';
-        if (t.querySelector('[class*="icon-btn--ink"]') || text.includes('+')) {
+        if (t.dataset.action === 'settings') { e.stopPropagation(); onSettings(); return; }
+        if (t.querySelector('[class*="icon-btn--ink"]') || (t.textContent || '').includes('+')) {
           e.stopPropagation();
           onAddTerpin();
         }
@@ -218,10 +254,10 @@ function ScreenRechnungNav({ onBack }) {
   );
 }
 
-function ScreenEinstellungenNav({ onBack }) {
+function ScreenEinstellungenNav({ onBack, theme, onChangeTheme }) {
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative' }}>
-      <ScreenEinstellungen />
+      <ScreenEinstellungen theme={theme} onChangeTheme={onChangeTheme} />
       <BackButton onClick={onBack} />
     </div>
   );

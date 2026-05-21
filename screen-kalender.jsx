@@ -2,6 +2,10 @@
 
 function ScreenKalender() {
   const D = window.MP_DATA;
+  const months = ['JANUAR','FEBRUAR','MÄRZ','APRIL','MAI','JUNI','JULI','AUGUST','SEPTEMBER','OKTOBER','NOVEMBER','DEZEMBER'];
+  const [selMonth, setSelMonth] = React.useState(4);
+  const [selYear, setSelYear] = React.useState(2026);
+  const [showPicker, setShowPicker] = React.useState(false);
 
   // hour grid 6 - 21
   const hours = [];
@@ -27,7 +31,16 @@ function ScreenKalender() {
         {/* Top bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 22px 6px' }}>
           <div>
-            <div className="t-tiny" style={{ color: 'var(--ink-mute)', letterSpacing: '0.12em' }}>MAI 2026</div>
+            <button onClick={() => setShowPicker(!showPicker)} style={{
+              background: 'none', border: 'none', cursor: 'pointer', padding: 0,
+              display: 'flex', alignItems: 'center', gap: 6,
+            }}>
+              <span className="t-tiny" style={{ color: 'var(--ink-mute)', letterSpacing: '0.12em' }}>
+                {months[selMonth]} {selYear}
+              </span>
+              <Icon name="chevron" size={10} color="var(--ink-mute)"
+                style={{ transform: showPicker ? 'rotate(90deg)' : 'rotate(-90deg)', transition: 'transform 0.2s' }} />
+            </button>
             <div className="t-display" style={{ fontSize: 30, color: 'var(--ink)' }}>
               <em style={{ color: 'var(--plum)', fontStyle: 'italic' }}>Mittwoch</em>, 21.
             </div>
@@ -36,6 +49,45 @@ function ScreenKalender() {
             <Icon name="plus" size={20} color="currentColor" />
           </button>
         </div>
+
+        {showPicker && (
+          <div style={{
+            margin: '0 22px 12px', padding: 16, borderRadius: 20,
+            background: 'rgba(255,255,255,0.75)',
+            backdropFilter: 'blur(20px)', WebkitBackdropFilter: 'blur(20px)',
+            border: '1px solid var(--line-soft)',
+            boxShadow: '0 8px 32px rgba(0,0,0,0.08)',
+          }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+              <button onClick={() => setSelYear(selYear - 1)} style={{
+                background: 'var(--paper-warm)', border: '1px solid var(--line-soft)',
+                borderRadius: 10, width: 36, height: 36, cursor: 'pointer',
+                display: 'grid', placeItems: 'center',
+              }}>
+                <Icon name="chevron" size={12} style={{ transform: 'scaleX(-1)' }} />
+              </button>
+              <span style={{ fontFamily: 'var(--font-display)', fontSize: 24, color: 'var(--ink)' }}>{selYear}</span>
+              <button onClick={() => setSelYear(selYear + 1)} style={{
+                background: 'var(--paper-warm)', border: '1px solid var(--line-soft)',
+                borderRadius: 10, width: 36, height: 36, cursor: 'pointer',
+                display: 'grid', placeItems: 'center',
+              }}>
+                <Icon name="chevron" size={12} />
+              </button>
+            </div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              {months.map((m, i) => (
+                <button key={m} onClick={() => { setSelMonth(i); setShowPicker(false); }} style={{
+                  padding: '10px 4px', borderRadius: 12, border: 'none', cursor: 'pointer',
+                  fontSize: 11, fontWeight: 600, letterSpacing: '0.04em',
+                  background: i === selMonth ? 'var(--plum)' : 'transparent',
+                  color: i === selMonth ? '#F6E8D8' : 'var(--ink-soft)',
+                  transition: 'all 0.15s ease',
+                }}>{m.slice(0, 3)}</button>
+              ))}
+            </div>
+          </div>
+        )}
 
         {/* Week strip */}
         <div style={{ padding: '14px 22px 14px' }}>

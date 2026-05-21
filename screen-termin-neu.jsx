@@ -187,8 +187,8 @@ function UnderlyingBackdrop({ children }) {
           position: 'absolute', inset: 0,
           pointerEvents: 'none',
           overflow: 'hidden',
-          filter: 'blur(3px) saturate(0.85) brightness(0.92)',
-          transform: 'scale(1.02)',
+          filter: 'blur(8px) saturate(0.7) brightness(0.85)',
+          transform: 'scale(1.04)',
           transformOrigin: 'center top',
         }}
       >
@@ -213,27 +213,43 @@ function Sheet({ title, children }) {
   return (
     <div style={{
       position: 'absolute', top: 78, left: 0, right: 0, bottom: 0,
-      background: 'var(--paper)',
+      background: 'rgba(250,245,238,0.82)',
+      backdropFilter: 'blur(40px) saturate(1.6)',
+      WebkitBackdropFilter: 'blur(40px) saturate(1.6)',
       borderRadius: '32px 32px 0 0',
       boxShadow:
-        'inset 0 1px 0 rgba(255,255,255,0.7),' +
+        'inset 0 1px 0 rgba(255,255,255,0.6),' +
+        ' inset 0 -1px 0 rgba(255,255,255,0.1),' +
         ' 0 -1px 0 rgba(255,255,255,0.18),' +
         ' 0 -20px 48px rgba(31,20,16,0.32)',
       overflow: 'hidden',
       display: 'flex', flexDirection: 'column',
     }}>
+      {/* Subtle top highlight for glass edge */}
+      <div style={{
+        position: 'absolute', top: 0, left: 0, right: 0, height: 1,
+        background: 'linear-gradient(90deg, transparent, rgba(255,255,255,0.8) 30%, rgba(255,255,255,0.8) 70%, transparent)',
+        borderRadius: '32px 32px 0 0',
+        pointerEvents: 'none',
+      }} />
+
       {/* Drag handle */}
       <div style={{ display: 'flex', justifyContent: 'center', paddingTop: 10 }}>
-        <div style={{ width: 38, height: 5, background: 'var(--line)', borderRadius: 3 }} />
+        <div style={{ width: 38, height: 5, background: 'rgba(0,0,0,0.12)', borderRadius: 3 }} />
       </div>
 
-      {/* Header */}
+      {/* Header — frosted separator */}
       <div style={{
         display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center',
         padding: '14px 18px 14px',
+        borderBottom: '0.5px solid rgba(0,0,0,0.06)',
       }}>
         <div style={{ justifySelf: 'start' }}>
-          <button className="icon-btn" style={{ width: 32, height: 32, borderRadius: 16 }}>
+          <button className="icon-btn" style={{
+            width: 32, height: 32, borderRadius: 16,
+            background: 'rgba(0,0,0,0.05)',
+            backdropFilter: 'blur(8px)', WebkitBackdropFilter: 'blur(8px)',
+          }}>
             <Icon name="close" size={15} />
           </button>
         </div>
@@ -304,9 +320,10 @@ function SheetFooter({ primaryLabel, primaryIcon, secondaryLabel }) {
     <div style={{
       position: 'absolute', left: 0, right: 0, bottom: 0,
       padding: '16px 22px 28px',
-      background: 'linear-gradient(180deg, rgba(250,245,238,0) 0%, rgba(250,245,238,0.85) 40%, rgba(250,245,238,1) 70%)',
-      backdropFilter: 'blur(10px)',
-      WebkitBackdropFilter: 'blur(10px)',
+      background: 'linear-gradient(180deg, rgba(250,245,238,0) 0%, rgba(250,245,238,0.65) 30%, rgba(250,245,238,0.88) 55%)',
+      backdropFilter: 'blur(30px) saturate(1.5)',
+      WebkitBackdropFilter: 'blur(30px) saturate(1.5)',
+      borderTop: '0.5px solid rgba(255,255,255,0.5)',
       display: 'flex', gap: 10,
     }}>
       {secondaryLabel && (

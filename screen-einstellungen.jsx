@@ -3,7 +3,7 @@
 // Zentrale App-Konfiguration: Profil, Adresse, Sprache, Theme,
 // Preismodell, Mitteilungen, Sicherheit, Konto.
 
-function ScreenEinstellungen() {
+function ScreenEinstellungen({ theme, onChangeTheme }) {
   const D = window.MP_DATA;
 
   const themes = [
@@ -134,11 +134,13 @@ function ScreenEinstellungen() {
           <div style={{ padding: '12px 14px 6px' }}>
             <div className="t-tiny" style={{ marginBottom: 10 }}>Farbthema</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
-              {themes.map((t, i) => (
-                <button key={t.id} style={{
+              {themes.map((t) => {
+                const active = t.id === (theme || 'plum');
+                return (
+                <button key={t.id} onClick={() => onChangeTheme?.(t.id)} style={{
                   border: 'none', cursor: 'pointer', padding: 4, borderRadius: 14,
-                  background: i === 0 ? 'var(--paper-warm)' : 'transparent',
-                  boxShadow: i === 0 ? 'inset 0 0 0 2px var(--plum)' : 'inset 0 0 0 1px var(--line-soft)',
+                  background: active ? 'var(--paper-warm)' : 'transparent',
+                  boxShadow: active ? 'inset 0 0 0 2px var(--plum)' : 'inset 0 0 0 1px var(--line-soft)',
                 }}>
                   <div style={{
                     height: 56, borderRadius: 10, position: 'relative', overflow: 'hidden',
@@ -149,11 +151,11 @@ function ScreenEinstellungen() {
                       fontFamily: 'var(--font-script)', fontSize: 11,
                       color: t.swatch[1], transform: 'rotate(-2deg)',
                     }}>Aa</div>
-                    {i === 0 && (
+                    {active && (
                       <div style={{
                         position: 'absolute', top: 4, right: 4,
                         width: 16, height: 16, borderRadius: 8,
-                        background: '#fff', color: 'var(--plum)',
+                        background: '#fff', color: t.swatch[0],
                         display: 'grid', placeItems: 'center',
                       }}>
                         <Icon name="check" size={10} color="currentColor" strokeWidth={3} />
@@ -161,7 +163,8 @@ function ScreenEinstellungen() {
                     )}
                   </div>
                 </button>
-              ))}
+                );
+              })}
             </div>
           </div>
 
