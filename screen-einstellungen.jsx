@@ -3,7 +3,7 @@
 // Zentrale App-Konfiguration: Profil, Adresse, Sprache, Theme,
 // Preismodell, Mitteilungen, Sicherheit, Konto.
 
-function ScreenEinstellungen({ theme, onChangeTheme }) {
+function ScreenEinstellungen({ theme, onChangeTheme, onBack, onTabChange }) {
   const D = window.MP_DATA;
 
   const themes = [
@@ -55,7 +55,7 @@ function ScreenEinstellungen({ theme, onChangeTheme }) {
       <div className="phone-scroll">
         {/* Top bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 22px 0' }}>
-          <button className="icon-btn">
+          <button className="icon-btn" onClick={onBack}>
             <Icon name="chevron" size={14} style={{ transform: 'scaleX(-1)' }} />
           </button>
           <div className="t-label" style={{ fontSize: 11 }}>Einstellungen</div>
@@ -83,6 +83,9 @@ function ScreenEinstellungen({ theme, onChangeTheme }) {
             <div style={{ position: 'absolute', right: -28, bottom: -36, opacity: 0.10 }}>
               <Icon name="paw" size={160} color="#F6E8D8" />
             </div>
+            <span className="star star--lg" style={{ left: '14%', top: 12, '--dur': '3.3s', '--delay': '0.6s' }} />
+            <span className="star" style={{ right: 40, top: 18, '--dur': '2.6s', '--delay': '1.3s', background: 'rgba(246,232,216,0.55)', boxShadow: 'none' }} />
+            <span className="star star--soft" style={{ left: '52%', bottom: 14, '--dur': '4.2s', '--delay': '0.2s' }} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, position: 'relative' }}>
               <div style={{
                 width: 56, height: 56, borderRadius: 28,
@@ -258,7 +261,7 @@ function ScreenEinstellungen({ theme, onChangeTheme }) {
           </div>
         </div>
       </div>
-      <Tabbar active="heute" />
+      {onTabChange && <Tabbar active="heute" onChange={onTabChange} />}
     </div>
   );
 }

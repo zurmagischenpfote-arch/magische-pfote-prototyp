@@ -1,9 +1,14 @@
 // ===== Screen: Tagesroute =====
 
-function ScreenRoute() {
+function ScreenRoute({ initialDay = 2, onSettings }) {
   const D = window.MP_DATA;
+  const [selDay, setSelDay] = React.useState(initialDay);
   const stops = D.route;
   const totalKm = stops.reduce((s, st) => s + st.km, 0);
+
+  const selectedWeekDay = D.week[selDay];
+  const monthNames = ['Jan','Feb','Mär','Apr','Mai','Jun','Jul','Aug','Sep','Okt','Nov','Dez'];
+  const dayNames = { MO: 'Montag', DI: 'Dienstag', MI: 'Mittwoch', DO: 'Donnerstag', FR: 'Freitag', SA: 'Samstag', SO: 'Sonntag' };
 
   return (
     <div className="phone-screen paper-texture" data-screen-label="06 Route">
@@ -11,18 +16,56 @@ function ScreenRoute() {
         {/* Top */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 22px 8px' }}>
           <div>
-            <div className="t-tiny" style={{ color: 'var(--ink-mute)', letterSpacing: '0.12em' }}>HEUTE · 21. MAI</div>
+            <div className="t-tiny" style={{ color: 'var(--terracotta)', letterSpacing: '0.12em' }}>TAGESROUTE</div>
             <div className="t-display" style={{ fontSize: 28, marginTop: 4 }}>
-              <em style={{ color: 'var(--plum)', fontStyle: 'italic' }}>Tagesroute</em>
+              <em style={{ color: 'var(--plum)', fontStyle: 'italic' }}>
+                {dayNames[selectedWeekDay?.day] || selectedWeekDay?.day}, {selectedWeekDay?.date}.
+              </em>
             </div>
           </div>
-          <div style={{
-            background: 'var(--paper-card)', border: '1px solid var(--line-soft)',
-            padding: '6px 12px', borderRadius: 999, display: 'flex', alignItems: 'center', gap: 6,
-            boxShadow: 'var(--shadow-soft)'
-          }}>
-            <Icon name="car" size={14} color="var(--terracotta)" />
-            <span style={{ fontWeight: 600, fontSize: 12 }}>{totalKm.toFixed(1)} km</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <div style={{
+              background: 'var(--paper-card)', border: '1px solid var(--line-soft)',
+              padding: '6px 12px', borderRadius: 999, display: 'flex', alignItems: 'center', gap: 6,
+              boxShadow: 'var(--shadow-soft)'
+            }}>
+              <Icon name="car" size={14} color="var(--terracotta)" />
+              <span style={{ fontWeight: 600, fontSize: 12 }}>{totalKm.toFixed(1)} km</span>
+            </div>
+            <button className="icon-btn" data-action="settings" onClick={onSettings}>
+              <Icon name="settings" size={16} />
+            </button>
+          </div>
+        </div>
+
+        {/* Week strip */}
+        <div style={{ padding: '6px 22px 14px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6 }}>
+            {D.week.map((d, i) => (
+              <button key={d.day} onClick={() => setSelDay(i)} style={{
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
+                padding: '12px 0 10px',
+                borderRadius: 16,
+                background: i === selDay ? 'var(--plum)' : 'transparent',
+                color: i === selDay ? '#F6E8D8' : 'inherit',
+                border: i === selDay ? 'none' : '1px solid var(--line-soft)',
+                cursor: 'pointer',
+              }}>
+                <div style={{ fontSize: 10, opacity: i === selDay ? 0.75 : 0.5, letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>
+                  {d.day}
+                </div>
+                <div style={{ fontFamily: 'var(--font-display)', fontSize: 20, lineHeight: 1 }}>{d.date}</div>
+                <div style={{ display: 'flex', gap: 2, marginTop: 2 }}>
+                  {Array.from({ length: Math.min(d.count, 4) }).map((_, j) => (
+                    <span key={j} style={{
+                      width: 3, height: 3, borderRadius: 2,
+                      background: i === selDay ? '#F6E8D8' : 'var(--plum-soft)',
+                      opacity: i === selDay ? 0.8 : 0.4
+                    }} />
+                  ))}
+                </div>
+              </button>
+            ))}
           </div>
         </div>
 

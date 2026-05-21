@@ -101,17 +101,30 @@ button, input, select, textarea {
 .phone-scroll { scrollbar-width: none; }
 
 /* ===== Typography =====
-   Drei klare Rollen:
-   - .t-display  Instrument Serif      — editorial, Zahlen, große Headlines
+   Vier klare Rollen:
+   - .t-display  Instrument Serif      — editorial, Datumszeilen, große Headlines
+   - .t-hero     Instrument Serif      — große Zahlen/Stats, optisch ausgerichtet, tabular
    - .t-script   Caveat (handwritten)  — Brand-Akzente, persönliche Momente
    - .t-body     Plus Jakarta Sans     — alles funktionale
-   Caveat NUR an emotionalen Stellen einsetzen (Begrüßung, Logo, Tagline) — nie für
-   Daten, Buttons, UI-Listen. */
+   Caveat NUR an emotionalen Stellen (Begrüßung, Logo, Tagline) — nie für Daten oder Buttons. */
 .t-display {
   font-family: var(--font-display);
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   line-height: 1.05;
+  font-optical-sizing: auto;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Large stat numbers — tabular figures, tighter tracking */
+.t-hero {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  font-optical-sizing: auto;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "kern" 1, "tnum" 1;
 }
 
 .t-script {
@@ -123,25 +136,25 @@ button, input, select, textarea {
 
 .t-eyebrow {
   font-family: var(--font-body);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .t-label {
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.12em;
   color: var(--ink-soft);
   text-transform: uppercase;
 }
 
-.t-body  { font-size: 15px; line-height: 1.45; font-weight: 400; }
-.t-small { font-size: 13px; line-height: 1.4;  color: var(--ink-soft); }
-.t-tiny  { font-size: 11px; line-height: 1.3;  color: var(--ink-soft); }
+.t-body  { font-size: 15px; line-height: 1.5;  font-weight: 400; }
+.t-small { font-size: 13px; line-height: 1.5;  color: var(--ink-soft); }
+.t-tiny  { font-size: 11px; line-height: 1.4;  color: var(--ink-soft); }
 
 /* ===== Reusable bits ===== */
 .card {

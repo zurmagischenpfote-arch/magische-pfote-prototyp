@@ -54,6 +54,11 @@ function ScreenHeute() {
             <div style={{ position: 'absolute', right: -30, bottom: -40, opacity: 0.08 }}>
               <Icon name="paw" size={180} color="#F6E8D8" />
             </div>
+            {/* Subtle stars inside hero card */}
+            <span className="star" style={{ left: '12%', top: 14, '--dur': '2.8s', '--delay': '0.3s' }} />
+            <span className="star star--lg" style={{ left: '68%', top: 22, '--dur': '3.5s', '--delay': '1.1s' }} />
+            <span className="star" style={{ right: 44, top: 44, '--dur': '2.2s', '--delay': '0.7s', background: 'rgba(246,232,216,0.6)', boxShadow: 'none' }} />
+            <span className="star star--soft" style={{ left: '38%', bottom: 16, '--dur': '4s', '--delay': '1.8s' }} />
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, gap: 12 }}>
               <span style={{ fontSize: 10, letterSpacing: '0.18em', textTransform: 'uppercase', opacity: 0.65, fontWeight: 600, whiteSpace: 'nowrap' }}>

@@ -26,7 +26,12 @@ function ScreenKalender() {
   });
 
   return (
-    <div className="phone-screen paper-texture" data-screen-label="02 Kalender">
+    <div className="phone-screen paper-texture" data-screen-label="02 Kalender" style={{ position: 'relative' }}>
+      {/* Ambient stars — subtle, low opacity */}
+      <span className="star" style={{ position: 'absolute', left: '8%',  top: 28,  '--dur': '3.2s', '--delay': '0.5s',  opacity: 0.25, zIndex: 0, pointerEvents: 'none' }} />
+      <span className="star star--lg" style={{ position: 'absolute', left: '55%', top: 18,  '--dur': '4.1s', '--delay': '1.4s',  opacity: 0.2,  zIndex: 0, pointerEvents: 'none' }} />
+      <span className="star star--soft" style={{ position: 'absolute', right: 28,  top: 36,  '--dur': '2.9s', '--delay': '0.9s',  opacity: 0.22, zIndex: 0, pointerEvents: 'none' }} />
+      <span className="star" style={{ position: 'absolute', left: '82%', top: 52,  '--dur': '3.7s', '--delay': '2.1s',  opacity: 0.18, zIndex: 0, pointerEvents: 'none' }} />
       <div className="phone-scroll" style={{ paddingBottom: 110 }}>
         {/* Top bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '14px 22px 6px' }}>
@@ -92,8 +97,8 @@ function ScreenKalender() {
         {/* Week strip */}
         <div style={{ padding: '14px 22px 14px' }}>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 6 }}>
-            {D.week.map(d => (
-              <div key={d.day} style={{
+            {D.week.map((d, i) => (
+              <div key={d.day} data-day-idx={i} style={{
                 display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4,
                 padding: '12px 0 10px',
                 borderRadius: 18,
@@ -231,6 +236,11 @@ function ScreenKalender() {
               <div className="t-tiny">Umsatz</div>
               <div style={{ fontFamily: 'var(--font-display)', fontSize: 24 }}>€ 168</div>
             </div>
+            <div style={{ height: 32, width: 1, background: 'var(--line)' }} />
+            <button data-action="view-route" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 2, cursor: 'pointer', background: 'none', border: 'none' }}>
+              <Icon name="route" size={18} color="var(--plum)" />
+              <div className="t-tiny">Route</div>
+            </button>
           </Card>
         </div>
       </div>

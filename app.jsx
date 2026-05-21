@@ -57,6 +57,7 @@ function PrototypApp() {
   const [overlay, setOverlay] = React.useState(null);
   const [history, setHistory] = React.useState([]);
   const [theme, setTheme] = React.useState('plum');
+  const [routeDay, setRouteDay] = React.useState(2);
 
   const changeTheme = (id) => { setTheme(id); applyPalette(id); };
   React.useEffect(() => { applyPalette(theme); }, []);
@@ -131,13 +132,13 @@ function PrototypApp() {
       )}
 
       {screen === 'heute' && <ScreenHeuteNav onSettings={() => navigate('einstellungen')} onAddTerpin={() => openOverlay('termin-neu')} />}
-      {screen === 'kalender' && <ScreenKalenderNav onAdd={() => openOverlay('termin-neu')} />}
-      {screen === 'kunden' && <ScreenKundenNav onAdd={() => openOverlay('kunde-neu')} onSelectPet={() => navigate('tierprofil')} />}
+      {screen === 'kalender' && <ScreenKalenderNav onAdd={() => openOverlay('termin-neu')} onSettings={() => navigate('einstellungen')} onViewRoute={(day) => { setRouteDay(day); navigate('route'); }} />}
+      {screen === 'kunden' && <ScreenKundenNav onAdd={() => openOverlay('kunde-neu')} onSelectPet={() => navigate('tierprofil')} onSettings={() => navigate('einstellungen')} />}
       {screen === 'tierprofil' && <ScreenTierprofilNav onBack={goBack} />}
-      {screen === 'route' && <ScreenRoute />}
+      {screen === 'route' && <ScreenRoute initialDay={routeDay} onSettings={() => navigate('einstellungen')} />}
       {screen === 'rechnung' && <ScreenRechnungNav onBack={goBack} />}
       {screen === 'steuer' && <ScreenSteuer />}
-      {screen === 'einstellungen' && <ScreenEinstellungenNav onBack={goBack} theme={theme} onChangeTheme={changeTheme} />}
+      {screen === 'einstellungen' && <ScreenEinstellungenNav onBack={goBack} theme={theme} onChangeTheme={changeTheme} onTabChange={onTabChange} />}
 
       {!overlay && screen !== 'tierprofil' && screen !== 'einstellungen' && (
         <Tabbar active={screen} onChange={onTabChange} />
@@ -213,22 +214,29 @@ function ScreenHeuteNav({ onSettings, onAddTerpin }) {
   );
 }
 
-function ScreenKalenderNav({ onAdd }) {
+function ScreenKalenderNav({ onAdd, onSettings, onViewRoute }) {
   return (
     <div style={{ width: '100%', height: '100%' }} onClick={(e) => {
-      const t = e.target.closest('.icon-btn--ink');
-      if (t) { e.stopPropagation(); onAdd(); }
+      const t = e.target.closest('button, .icon-btn');
+      if (!t) return;
+      if (t.dataset.action === 'settings') { e.stopPropagation(); onSettings?.(); return; }
+      if (t.dataset.action === 'view-route') { e.stopPropagation(); onViewRoute?.(2); return; }
+      if (t.dataset.dayIdx !== undefined) { e.stopPropagation(); onViewRoute?.(parseInt(t.dataset.dayIdx)); return; }
+      if (t.classList.contains('icon-btn--ink')) { e.stopPropagation(); onAdd(); }
     }}>
       <ScreenKalender />
     </div>
   );
 }
 
-function ScreenKundenNav({ onAdd, onSelectPet }) {
+function ScreenKundenNav({ onAdd, onSelectPet, onSettings }) {
   return (
     <div style={{ width: '100%', height: '100%' }} onClick={(e) => {
-      const t = e.target.closest('.icon-btn--ink, .icon-btn');
-      if (t && t.classList.contains('icon-btn--ink')) { e.stopPropagation(); onAdd(); return; }
+      const t = e.target.closest('button, .icon-btn');
+      if (t) {
+        if (t.dataset.action === 'settings') { e.stopPropagation(); onSettings?.(); return; }
+        if (t.classList.contains('icon-btn--ink')) { e.stopPropagation(); onAdd(); return; }
+      }
       const row = e.target.closest('[style*="cursor: pointer"]');
       if (row && row.querySelector('.pet-av')) { e.stopPropagation(); onSelectPet(); }
     }}>
@@ -254,11 +262,10 @@ function ScreenRechnungNav({ onBack }) {
   );
 }
 
-function ScreenEinstellungenNav({ onBack, theme, onChangeTheme }) {
+function ScreenEinstellungenNav({ onBack, theme, onChangeTheme, onTabChange }) {
   return (
     <div style={{ width: '100%', height: '100%', position: 'relative' }}>
-      <ScreenEinstellungen theme={theme} onChangeTheme={onChangeTheme} />
-      <BackButton onClick={onBack} />
+      <ScreenEinstellungen theme={theme} onChangeTheme={onChangeTheme} onBack={onBack} onTabChange={onTabChange} />
     </div>
   );
 }
