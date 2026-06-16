@@ -13,36 +13,23 @@ window.MP_DATA = {
 
   // Team-Mitarbeiterinnen
   employees: [
-    { id: "laura", name: "Laura", initial: "L", color1: "#8FA68E", color2: "#3D5A41" },
-    { id: "sina",  name: "Sina",  initial: "S", color1: "#7B8FA6", color2: "#2E4258" },
+    { id: "anna", name: "Anna", initial: "A", color1: "#8FA68E", color2: "#3D5A41" },
   ],
 
   // Termine der Mitarbeiterinnen
   employeeAppointments: {
-    laura: [
-      { id: "l1", time: "08:00", end: "08:45", customerName: "Familie Koch",    pets: ["Bello"],          area: "Nippes",             kind: "Gassi",    note: "" },
-      { id: "l2", time: "10:30", end: "11:00", customerName: "Frau Zimmer",     pets: ["Cleo"],           area: "Sülz",               kind: "Hausbesuch", note: "Futter im Schrank" },
-      { id: "l3", time: "14:00", end: "15:00", customerName: "Herr Braun",      pets: ["Rocky", "Kira"],  area: "Ehrenfeld",          kind: "Gassi",    note: "Beide zusammen" },
-      { id: "l4", time: "17:30", end: "18:00", customerName: "Familie Koch",    pets: ["Bello"],          area: "Nippes",             kind: "Gassi",    note: "Abendrunde" },
-    ],
-    sina: [
-      { id: "s1", time: "07:00", end: "07:30", customerName: "Frau Adler",      pets: ["Nala"],           area: "Lindenthal",         kind: "Gassi",    note: "Frühschicht" },
-      { id: "s2", time: "09:00", end: "10:00", customerName: "Familie Lange",   pets: ["Max", "Maus"],    area: "Klettenberg",        kind: "Hausbesuch", note: "" },
-      { id: "s3", time: "12:00", end: "12:30", customerName: "Frau Adler",      pets: ["Nala"],           area: "Lindenthal",         kind: "Gassi",    note: "" },
-      { id: "s4", time: "15:30", end: "16:30", customerName: "Herr Jung",       pets: ["Sam"],            area: "Belgisches Viertel", kind: "Gassi",    note: "Mag keine Fahrräder" },
+    anna: [
+      { id: "a1", time: "08:00", end: "08:45", customerName: "Familie Koch",    pets: ["Bello"],          area: "Nippes",             kind: "Gassi",    note: "" },
+      { id: "a2", time: "10:30", end: "11:00", customerName: "Frau Zimmer",     pets: ["Cleo"],           area: "Sülz",               kind: "Hausbesuch", note: "Futter im Schrank" },
+      { id: "a3", time: "14:00", end: "15:00", customerName: "Herr Braun",      pets: ["Rocky", "Kira"],  area: "Ehrenfeld",          kind: "Gassi",    note: "Beide zusammen" },
+      { id: "a4", time: "17:30", end: "18:00", customerName: "Familie Koch",    pets: ["Bello"],          area: "Nippes",             kind: "Gassi",    note: "Abendrunde" },
     ],
   },
 
   // Blockierungen pro Person (als { id, date, label } — date als "YYYY-MM-DD")
   blockedSlots: {
-    diana: [
-      { id: "bd1", date: "2026-05-23", label: "Zahnarzt" },
-    ],
-    laura: [
-      { id: "bl1", date: "2026-05-24", label: "Urlaub" },
-      { id: "bl2", date: "2026-05-25", label: "Urlaub" },
-    ],
-    sina: [],
+    diana: [],
+    anna: [],
   },
 
   today: {
