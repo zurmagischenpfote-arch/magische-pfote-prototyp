@@ -7,10 +7,10 @@ function ScreenEinstellungen({ theme, onChangeTheme, onBack, onTabChange }) {
   const D = window.MP_DATA;
 
   const themes = [
-    { id: 'plum',     swatch: ['#4D2235', '#FAF5EE', '#C97B5C'] },
-    { id: 'sage',     swatch: ['#2F4538', '#F2F0E7', '#C19B6C'] },
-    { id: 'rose',     swatch: ['#7A3344', '#FBF4F2', '#D88A8A'] },
-    { id: 'midnight', swatch: ['#1C2438', '#F4EFE3', '#E0A458'] },
+    { id: 'plum',     swatch: ['#9b3a78', '#f7edf2', '#c06878'] },
+    { id: 'sage',     swatch: ['#2f6048', '#eef5f0', '#8a6a4c'] },
+    { id: 'rose',     swatch: ['#a03454', '#faf0f4', '#d88a8a'] },
+    { id: 'midnight', swatch: ['#1a1025', '#f0e4f0', '#c76aaa'] },
   ];
 
   const groups = [
@@ -75,22 +75,22 @@ function ScreenEinstellungen({ theme, onChangeTheme, onBack, onTabChange }) {
         {/* Profile hero */}
         <div style={{ padding: '0 22px 22px' }}>
           <div style={{
-            background: 'linear-gradient(165deg, #5C2D43, var(--plum) 50%, var(--plum-deep))',
+            background: 'linear-gradient(165deg, #b84d94, var(--plum) 50%, var(--plum-deep))',
             borderRadius: 24, padding: '20px 20px',
-            color: '#F6E8D8', position: 'relative', overflow: 'hidden',
-            boxShadow: '0 20px 40px rgba(45,19,32,0.18), inset 0 1px 0 rgba(255,255,255,0.10)',
+            color: '#FFF0F7', position: 'relative', overflow: 'hidden',
+            boxShadow: '0 20px 40px rgba(26,16,37,0.18), inset 0 1px 0 rgba(255,255,255,0.10)',
           }}>
             <div style={{ position: 'absolute', right: -28, bottom: -36, opacity: 0.10 }}>
-              <Icon name="paw" size={160} color="#F6E8D8" />
+              <Icon name="paw" size={160} color="#FFF0F7" />
             </div>
             <span className="star star--lg" style={{ left: '14%', top: 12, '--dur': '3.3s', '--delay': '0.6s' }} />
-            <span className="star" style={{ right: 40, top: 18, '--dur': '2.6s', '--delay': '1.3s', background: 'rgba(246,232,216,0.55)', boxShadow: 'none' }} />
+            <span className="star" style={{ right: 40, top: 18, '--dur': '2.6s', '--delay': '1.3s', background: 'rgba(255,240,247,0.55)', boxShadow: 'none' }} />
             <span className="star star--soft" style={{ left: '52%', bottom: 14, '--dur': '4.2s', '--delay': '0.2s' }} />
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, position: 'relative' }}>
               <div style={{
                 width: 56, height: 56, borderRadius: 28,
-                background: 'linear-gradient(135deg, var(--terracotta), #8B4D33)',
-                color: '#FFF6E8',
+                background: 'linear-gradient(135deg, var(--terracotta), #8a4a6a)',
+                color: '#FFF0F7',
                 display: 'grid', placeItems: 'center',
                 fontFamily: 'var(--font-script)', fontSize: 28, fontWeight: 700,
                 boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.20)',
@@ -100,8 +100,8 @@ function ScreenEinstellungen({ theme, onChangeTheme, onBack, onTabChange }) {
                 <div style={{ fontSize: 12, opacity: 0.7, marginTop: 2 }}>{D.user.business} · {D.user.location}</div>
               </div>
               <button style={{
-                background: 'rgba(246,232,216,0.16)', border: 'none',
-                color: '#F6E8D8', borderRadius: 999,
+                background: 'rgba(255,240,247,0.16)', border: 'none',
+                color: '#FFF0F7', borderRadius: 999,
                 padding: '6px 12px', fontSize: 12, fontWeight: 600,
                 cursor: 'pointer',
                 backdropFilter: 'blur(8px)',
@@ -117,7 +117,7 @@ function ScreenEinstellungen({ theme, onChangeTheme, onBack, onTabChange }) {
                 { num: '12 Mo.', label: 'dabei' },
               ].map((s, i) => (
                 <div key={i} style={{
-                  background: 'rgba(246,232,216,0.10)', borderRadius: 12,
+                  background: 'rgba(255,240,247,0.10)', borderRadius: 12,
                   padding: '8px 10px', backdropFilter: 'blur(6px)',
                 }}>
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, letterSpacing: '-0.01em', lineHeight: 1 }}>

@@ -40,14 +40,14 @@ function ScreenSteuer() {
         {/* Hero — Kleinunternehmer Status */}
         <div style={{ padding: '0 22px 18px' }}>
           <div style={{
-            background: 'linear-gradient(165deg, #5C2D43, var(--plum) 35%, var(--plum-deep))',
-            color: '#F6E8D8',
+            background: 'linear-gradient(165deg, #b84d94, var(--plum) 35%, var(--plum-deep))',
+            color: '#FFF0F7',
             borderRadius: 28, padding: '22px 22px 20px',
             position: 'relative', overflow: 'hidden',
             boxShadow:
               'inset 0 1px 0 rgba(255,255,255,0.12),' +
               ' inset 0 0 0 1px rgba(255,255,255,0.04),' +
-              ' 0 24px 48px rgba(45,19,32,0.18)',
+              ' 0 24px 48px rgba(26,16,37,0.18)',
           }}>
             {/* Glass shine */}
             <div style={{
@@ -56,7 +56,7 @@ function ScreenSteuer() {
               pointerEvents: 'none',
             }} />
             <div style={{ position: 'absolute', right: -40, top: -40, opacity: 0.06 }}>
-              <Icon name="euro" size={220} color="#F6E8D8" />
+              <Icon name="euro" size={220} color="#FFF0F7" />
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, marginBottom: 18 }}>
@@ -79,11 +79,11 @@ function ScreenSteuer() {
             </div>
 
             {/* Progress bar */}
-            <div style={{ position: 'relative', height: 8, background: 'rgba(246,232,216,0.18)', borderRadius: 999, overflow: 'hidden' }}>
+            <div style={{ position: 'relative', height: 8, background: 'rgba(255,240,247,0.18)', borderRadius: 999, overflow: 'hidden' }}>
               <div style={{
                 position: 'absolute', left: 0, top: 0, bottom: 0,
                 width: `${pctOfLimit}%`,
-                background: 'linear-gradient(90deg, var(--gold), #F6E8D8)',
+                background: 'linear-gradient(90deg, var(--gold), #FFF0F7)',
                 borderRadius: 999,
               }} />
             </div>
@@ -150,7 +150,7 @@ function ScreenSteuer() {
                         <div style={{
                           position: 'absolute', top: -22, left: '50%', transform: 'translateX(-50%)',
                           fontFamily: 'var(--font-display)', fontSize: 11, color: 'var(--plum)',
-                          background: '#F6E8D8', padding: '1px 5px', borderRadius: 4,
+                          background: '#FFF0F7', padding: '1px 5px', borderRadius: 4,
                           whiteSpace: 'nowrap',
                         }}>
                           € {fmt(m.revenue)}

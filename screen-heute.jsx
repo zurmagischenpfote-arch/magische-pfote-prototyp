@@ -33,17 +33,17 @@ function ScreenHeute() {
         {/* Hero: next appointment */}
         <div style={{ padding: '0 22px 18px' }}>
           <div style={{
-            background: 'linear-gradient(165deg, #5C2D43, var(--plum) 35%, var(--plum-deep))',
+            background: 'linear-gradient(165deg, #b84d94, var(--plum) 35%, var(--plum-deep))',
             borderRadius: 28,
             padding: '22px 22px 20px',
-            color: '#F6E8D8',
+            color: '#FFF0F7',
             position: 'relative',
             overflow: 'hidden',
             boxShadow:
               'inset 0 1px 0 rgba(255,255,255,0.12),' +
               ' inset 0 0 0 1px rgba(255,255,255,0.04),' +
-              ' 0 2px 4px rgba(31,20,16,0.06),' +
-              ' 0 24px 48px rgba(45,19,32,0.18)',
+              ' 0 2px 4px rgba(26,16,37,0.06),' +
+              ' 0 24px 48px rgba(26,16,37,0.18)',
           }}>
             {/* Soft top-edge sheen */}
             <div style={{
@@ -52,12 +52,12 @@ function ScreenHeute() {
               pointerEvents: 'none',
             }} />
             <div style={{ position: 'absolute', right: -30, bottom: -40, opacity: 0.08 }}>
-              <Icon name="paw" size={180} color="#F6E8D8" />
+              <Icon name="paw" size={180} color="#FFF0F7" />
             </div>
             {/* Subtle stars inside hero card */}
             <span className="star" style={{ left: '12%', top: 14, '--dur': '2.8s', '--delay': '0.3s' }} />
             <span className="star star--lg" style={{ left: '68%', top: 22, '--dur': '3.5s', '--delay': '1.1s' }} />
-            <span className="star" style={{ right: 44, top: 44, '--dur': '2.2s', '--delay': '0.7s', background: 'rgba(246,232,216,0.6)', boxShadow: 'none' }} />
+            <span className="star" style={{ right: 44, top: 44, '--dur': '2.2s', '--delay': '0.7s', background: 'rgba(255,240,247,0.6)', boxShadow: 'none' }} />
             <span className="star star--soft" style={{ left: '38%', bottom: 16, '--dur': '4s', '--delay': '1.8s' }} />
 
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14, gap: 12 }}>
@@ -88,7 +88,7 @@ function ScreenHeute() {
                 </div>
               </div>
               <button style={{
-                background: '#F6E8D8', color: 'var(--plum-deep)',
+                background: '#FFF0F7', color: 'var(--plum-deep)',
                 border: 'none', height: 42, padding: '0 18px',
                 borderRadius: 999, fontWeight: 600, fontSize: 13,
                 display: 'flex', alignItems: 'center', gap: 6, cursor: 'pointer'
@@ -165,7 +165,7 @@ function ScreenHeute() {
                   padding: '10px 0',
                   borderRadius: 14,
                   background: d.today ? 'var(--plum)' : 'transparent',
-                  color: d.today ? '#F6E8D8' : 'inherit',
+                  color: d.today ? '#FFF0F7' : 'inherit',
                 }}>
                   <div style={{ fontSize: 10, opacity: d.today ? 0.7 : 0.5, letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>
                     {d.day}
@@ -173,7 +173,7 @@ function ScreenHeute() {
                   <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, lineHeight: 1 }}>{d.date}</div>
                   <div style={{
                     fontSize: 10, fontWeight: 600,
-                    background: d.today ? '#F6E8D8' : 'var(--paper-warm)',
+                    background: d.today ? '#FFF0F7' : 'var(--paper-warm)',
                     color: d.today ? 'var(--plum)' : 'var(--ink-soft)',
                     padding: '2px 7px', borderRadius: 999,
                   }}>{d.count}</div>

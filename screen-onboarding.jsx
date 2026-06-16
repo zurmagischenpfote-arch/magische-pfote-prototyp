@@ -107,11 +107,11 @@ function ScreenOnbWelcome({ onNext }) {
         {/* Animated paw monogram */}
         <div className="logo-pop" style={{
           width: 96, height: 96, borderRadius: 48,
-          background: 'linear-gradient(165deg, #5C2D43, var(--plum), var(--plum-deep))',
-          color: '#F6E8D8',
+          background: 'linear-gradient(165deg, #b84d94, var(--plum), var(--plum-deep))',
+          color: '#FFF0F7',
           display: 'grid', placeItems: 'center',
           marginBottom: 28,
-          boxShadow: '0 24px 48px rgba(45,19,32,0.32), inset 0 1px 0 rgba(255,255,255,0.18)',
+          boxShadow: '0 24px 48px rgba(26,16,37,0.32), inset 0 1px 0 rgba(255,255,255,0.18)',
           position: 'relative',
         }}>
           <Icon name="paw" size={48} color="currentColor" />
@@ -306,7 +306,7 @@ function ScreenOnbLanguage({ onNext, onBack }) {
               {l.code === selected && (
                 <div style={{
                   width: 22, height: 22, borderRadius: 11,
-                  background: 'var(--plum)', color: '#F6E8D8',
+                  background: 'var(--plum)', color: '#FFF0F7',
                   display: 'grid', placeItems: 'center', flexShrink: 0,
                 }}>
                   <Icon name="check" size={12} color="currentColor" strokeWidth={2.6} />
@@ -389,7 +389,7 @@ function ScreenOnbTheme({ onNext, onBack, theme, onChangeTheme }) {
                   {t.id === selected && (
                     <div style={{
                       width: 18, height: 18, borderRadius: 9,
-                      background: 'var(--plum)', color: '#F6E8D8',
+                      background: 'var(--plum)', color: '#FFF0F7',
                       display: 'grid', placeItems: 'center',
                     }}>
                       <Icon name="check" size={10} color="currentColor" strokeWidth={2.8} />
@@ -464,7 +464,7 @@ function ScreenOnbAccount({ onNext, onBack }) {
           <label style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginTop: 4, cursor: 'pointer' }}>
             <div style={{
               width: 20, height: 20, borderRadius: 6,
-              background: 'var(--plum)', color: '#F6E8D8',
+              background: 'var(--plum)', color: '#FFF0F7',
               display: 'grid', placeItems: 'center', flexShrink: 0, marginTop: 1,
             }}>
               <Icon name="check" size={12} color="currentColor" strokeWidth={2.6} />
@@ -606,7 +606,7 @@ function ScreenOnbPricing({ onNext, onBack }) {
                 <div style={{
                   width: 38, height: 38, borderRadius: 12,
                   background: isSel ? 'var(--plum)' : 'var(--paper-warm)',
-                  color: isSel ? '#F6E8D8' : 'var(--plum)',
+                  color: isSel ? '#FFF0F7' : 'var(--plum)',
                   display: 'grid', placeItems: 'center', flexShrink: 0,
                 }}>
                   <Icon name={s.icon} size={18} color="currentColor" />
@@ -619,13 +619,13 @@ function ScreenOnbPricing({ onNext, onBack }) {
                 <div style={{
                   display: 'flex', alignItems: 'center', gap: 4,
                   background: isSel ? 'var(--plum)' : 'var(--paper-warm)',
-                  color: isSel ? '#F6E8D8' : 'var(--ink)',
+                  color: isSel ? '#FFF0F7' : 'var(--ink)',
                   borderRadius: 999, padding: '4px 6px',
                   flexShrink: 0,
                 }}>
                   <button style={{
                     width: 24, height: 24, borderRadius: 12, border: 'none',
-                    background: isSel ? 'rgba(246,232,216,0.18)' : 'rgba(255,255,255,0.7)',
+                    background: isSel ? 'rgba(255,240,247,0.18)' : 'rgba(255,255,255,0.7)',
                     color: 'currentColor', cursor: 'pointer',
                     display: 'grid', placeItems: 'center',
                   }}>
@@ -639,7 +639,7 @@ function ScreenOnbPricing({ onNext, onBack }) {
                   </div>
                   <button style={{
                     width: 24, height: 24, borderRadius: 12, border: 'none',
-                    background: isSel ? 'rgba(246,232,216,0.18)' : 'rgba(255,255,255,0.7)',
+                    background: isSel ? 'rgba(255,240,247,0.18)' : 'rgba(255,255,255,0.7)',
                     color: 'currentColor', cursor: 'pointer',
                     display: 'grid', placeItems: 'center',
                   }}>
@@ -762,7 +762,7 @@ function ScreenOnbDone({ onNext }) {
         <div className="fade-up" style={{
           width: 96, height: 96, borderRadius: 48,
           background: 'linear-gradient(165deg, #D88A6A 0%, var(--terracotta), #A85F44 100%)',
-          color: '#FFF6E8',
+          color: '#FFF0F7',
           display: 'grid', placeItems: 'center',
           marginBottom: 26,
           boxShadow: '0 20px 40px rgba(201,123,92,0.42), inset 0 1px 0 rgba(255,255,255,0.25)',

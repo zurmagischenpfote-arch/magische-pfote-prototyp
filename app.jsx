@@ -3,43 +3,43 @@
 const PALETTES = {
   plum: {
     vars: {
-      "--ink": "#1F1410", "--ink-soft": "#6B5A52", "--ink-mute": "#A89684",
-      "--paper": "#FAF5EE", "--paper-warm": "#F3EAE0", "--paper-card": "#FFFFFF",
-      "--plum": "#4D2235", "--plum-deep": "#2D1320", "--plum-soft": "#8B4D6A",
-      "--rose": "#E8C4C0", "--rose-bg": "#F7E4DD", "--terracotta": "#C97B5C",
-      "--sage": "#8FA68E", "--gold": "#C9A458", "--line": "#EAD9C5", "--line-soft": "#F1E5D3",
+      "--ink": "#1f1e24", "--ink-soft": "#6b5f6b", "--ink-mute": "#a098a0",
+      "--paper": "#f7edf2", "--paper-warm": "#eadce3", "--paper-card": "#FFFFFF",
+      "--plum": "#9b3a78", "--plum-deep": "#6b2656", "--plum-soft": "#b86a9c",
+      "--rose": "#eac0d8", "--rose-bg": "#f5d4e6", "--terracotta": "#c06878",
+      "--sage": "#6baa7e", "--gold": "#c9a458", "--line": "#dcd0d8", "--line-soft": "#ece2e9",
     },
-    canvas: "#FAF5EE",
+    canvas: "#f7edf2",
   },
   sage: {
     vars: {
-      "--ink": "#1A2318", "--ink-soft": "#4E5D4A", "--ink-mute": "#8A957E",
-      "--paper": "#F2F0E7", "--paper-warm": "#E8E5D8", "--paper-card": "#FAFAF5",
-      "--plum": "#2F4538", "--plum-deep": "#1A2B20", "--plum-soft": "#5A7A62",
-      "--rose": "#D4C9B0", "--rose-bg": "#EAE4D4", "--terracotta": "#A66A4C",
-      "--sage": "#6B8F6B", "--gold": "#C19B6C", "--line": "#D6D2C4", "--line-soft": "#E4E0D4",
+      "--ink": "#1a2420", "--ink-soft": "#4e5d52", "--ink-mute": "#8a9d8e",
+      "--paper": "#eef5f0", "--paper-warm": "#dfe9e2", "--paper-card": "#FAFCFA",
+      "--plum": "#2f6048", "--plum-deep": "#1a3a28", "--plum-soft": "#5a9a6e",
+      "--rose": "#c4dcc8", "--rose-bg": "#d8ead8", "--terracotta": "#8a6a4c",
+      "--sage": "#4a9060", "--gold": "#b8a060", "--line": "#c8d8cc", "--line-soft": "#dceade",
     },
-    canvas: "#F2F0E7",
+    canvas: "#eef5f0",
   },
   rose: {
     vars: {
-      "--ink": "#2A1418", "--ink-soft": "#6B4A52", "--ink-mute": "#A68A90",
-      "--paper": "#FBF4F2", "--paper-warm": "#F5EAE6", "--paper-card": "#FFFCFB",
-      "--plum": "#7A3344", "--plum-deep": "#4A1C28", "--plum-soft": "#B06878",
-      "--rose": "#E8C0C0", "--rose-bg": "#F7E0E0", "--terracotta": "#D88A8A",
-      "--sage": "#A89684", "--gold": "#C9A080", "--line": "#E8D8D4", "--line-soft": "#F0E4E0",
+      "--ink": "#2a1820", "--ink-soft": "#6b4a58", "--ink-mute": "#a68a96",
+      "--paper": "#faf0f4", "--paper-warm": "#f2e0e8", "--paper-card": "#FFFCFD",
+      "--plum": "#a03454", "--plum-deep": "#6a1c34", "--plum-soft": "#c06878",
+      "--rose": "#f0c0cc", "--rose-bg": "#f8dce4", "--terracotta": "#d88a8a",
+      "--sage": "#a09688", "--gold": "#c9a080", "--line": "#e8d0d8", "--line-soft": "#f0e0e6",
     },
-    canvas: "#FBF4F2",
+    canvas: "#faf0f4",
   },
   midnight: {
     vars: {
-      "--ink": "#E8E0D0", "--ink-soft": "#B0A898", "--ink-mute": "#7A7468",
-      "--paper": "#1C2438", "--paper-warm": "#242E44", "--paper-card": "#2A3550",
-      "--plum": "#E0A458", "--plum-deep": "#C88A3C", "--plum-soft": "#E8BC78",
-      "--rose": "#3A4560", "--rose-bg": "#2E3A52", "--terracotta": "#E0A458",
-      "--sage": "#5C8270", "--gold": "#E0A458", "--line": "#344058", "--line-soft": "#2E3A50",
+      "--ink": "#f0e4f0", "--ink-soft": "#b0a4b8", "--ink-mute": "#7a6e88",
+      "--paper": "#1a1025", "--paper-warm": "#261934", "--paper-card": "#2d1c3a",
+      "--plum": "#c76aaa", "--plum-deep": "#9b3a78", "--plum-soft": "#d48cbe",
+      "--rose": "rgba(155,58,120,0.35)", "--rose-bg": "rgba(155,58,120,0.20)", "--terracotta": "#d88c9a",
+      "--sage": "#6baa7e", "--gold": "#d4b06a", "--line": "rgba(255,255,255,0.10)", "--line-soft": "rgba(255,255,255,0.06)",
     },
-    canvas: "#1C2438",
+    canvas: "#1a1025",
   },
 };
 
@@ -47,7 +47,7 @@ function applyPalette(id) {
   const p = PALETTES[id] || PALETTES.plum;
   const root = document.documentElement;
   Object.entries(p.vars).forEach(([k, v]) => root.style.setProperty(k, v));
-  document.body.style.background = p.canvas;
+  document.body.style.backgroundColor = p.canvas;
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', p.canvas);
 }
 
@@ -182,7 +182,7 @@ function NavHint({ step, total, onSkip }) {
       position: 'absolute', top: 0, left: 0, right: 0,
       display: 'flex', justifyContent: 'space-between', alignItems: 'center',
       padding: '6px 12px',
-      background: 'rgba(31,20,16,0.7)', color: '#fff',
+      background: 'rgba(26,16,37,0.7)', color: '#fff',
       fontSize: 11, fontWeight: 600, zIndex: 200,
       backdropFilter: 'blur(8px)',
     }}>

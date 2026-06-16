@@ -37,7 +37,7 @@ function ScreenTerminNeu() {
               <button key={p.id} style={{
                 display: 'flex', alignItems: 'center', gap: 8,
                 background: i === 0 ? 'var(--plum)' : 'var(--paper-card)',
-                color: i === 0 ? '#F6E8D8' : 'var(--ink)',
+                color: i === 0 ? '#FFF0F7' : 'var(--ink)',
                 border: i === 0 ? 'none' : '1px solid var(--line-soft)',
                 padding: '6px 12px 6px 6px', borderRadius: 999,
                 fontSize: 13, fontWeight: 500, cursor: 'pointer',
@@ -87,7 +87,7 @@ function ScreenTerminNeu() {
               <button key={art.id} style={{
                 display: 'flex', alignItems: 'center', gap: 10,
                 background: i === 1 ? 'var(--plum)' : 'var(--paper-card)',
-                color: i === 1 ? '#F6E8D8' : 'var(--ink)',
+                color: i === 1 ? '#FFF0F7' : 'var(--ink)',
                 border: i === 1 ? 'none' : '1px solid var(--line-soft)',
                 padding: '12px 12px', borderRadius: 16,
                 cursor: 'pointer', textAlign: 'left',
@@ -95,8 +95,8 @@ function ScreenTerminNeu() {
               }}>
                 <div style={{
                   width: 32, height: 32, borderRadius: 10,
-                  background: i === 1 ? 'rgba(246,232,216,0.18)' : 'var(--paper-warm)',
-                  color: i === 1 ? '#F6E8D8' : 'var(--plum)',
+                  background: i === 1 ? 'rgba(255,240,247,0.18)' : 'var(--paper-warm)',
+                  color: i === 1 ? '#FFF0F7' : 'var(--plum)',
                   display: 'grid', placeItems: 'center', flexShrink: 0,
                 }}>
                   <Icon name={art.icon} size={16} color="currentColor" />
@@ -199,10 +199,10 @@ function UnderlyingBackdrop({ children }) {
         position: 'absolute', inset: 0,
         background:
           'linear-gradient(180deg,' +
-          ' rgba(31,20,16,0.18) 0%,' +
-          ' rgba(31,20,16,0.34) 30%,' +
-          ' rgba(31,20,16,0.62) 60%,' +
-          ' rgba(31,20,16,0.78) 100%)',
+          ' rgba(26,16,37,0.18) 0%,' +
+          ' rgba(26,16,37,0.34) 30%,' +
+          ' rgba(26,16,37,0.62) 60%,' +
+          ' rgba(26,16,37,0.78) 100%)',
         pointerEvents: 'none',
       }} />
     </>
@@ -221,7 +221,7 @@ function Sheet({ title, children }) {
         'inset 0 1px 0 rgba(255,255,255,0.6),' +
         ' inset 0 -1px 0 rgba(255,255,255,0.1),' +
         ' 0 -1px 0 rgba(255,255,255,0.18),' +
-        ' 0 -20px 48px rgba(31,20,16,0.32)',
+        ' 0 -20px 48px rgba(26,16,37,0.32)',
       overflow: 'hidden',
       display: 'flex', flexDirection: 'column',
     }}>
@@ -299,13 +299,13 @@ function TimeBox({ big, sub, highlight }) {
   return (
     <div style={{
       background: highlight ? 'var(--plum)' : 'var(--paper-card)',
-      color: highlight ? '#F6E8D8' : 'var(--ink)',
+      color: highlight ? '#FFF0F7' : 'var(--ink)',
       border: highlight ? 'none' : '1px solid var(--line-soft)',
       borderRadius: 16, padding: '12px 14px',
       cursor: 'pointer',
       boxShadow: highlight ? 'none' : 'var(--shadow-soft)',
     }}>
-      <div className="t-tiny" style={{ color: highlight ? 'rgba(246,232,216,0.7)' : 'var(--ink-mute)', marginBottom: 4 }}>
+      <div className="t-tiny" style={{ color: highlight ? 'rgba(255,240,247,0.7)' : 'var(--ink-mute)', marginBottom: 4 }}>
         {sub}
       </div>
       <div style={{ fontFamily: 'var(--font-display)', fontSize: 18, letterSpacing: '-0.01em', lineHeight: 1 }}>

@@ -169,7 +169,7 @@ function BrandMark({ small = false, light = false }) {
   return (
     <div style={{
       display: 'inline-flex', alignItems: 'center', gap: 8,
-      color: light ? '#F6E8D8' : 'var(--plum)',
+      color: light ? '#FFF0F7' : 'var(--plum)',
     }}>
       <Icon name="paw" size={small ? 16 : 20} color="currentColor" />
       <span style={{

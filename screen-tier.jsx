@@ -106,7 +106,7 @@ function ScreenTierprofil() {
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '16px' }}>
                 <div style={{
                   width: 44, height: 44, borderRadius: 14,
-                  background: '#F0E8DE', color: 'var(--plum)',
+                  background: '#FFF0F7', color: 'var(--plum)',
                   display: 'grid', placeItems: 'center'
                 }}>
                   <Icon name="pill" size={22} color="currentColor" />
@@ -213,7 +213,7 @@ function ProfileTab({ label, active, badge }) {
       {badge && (
         <span style={{
           background: active ? 'var(--plum)' : 'var(--paper-warm)',
-          color: active ? '#F6E8D8' : 'var(--ink-mute)',
+          color: active ? '#FFF0F7' : 'var(--ink-mute)',
           fontSize: 9, fontWeight: 700,
           padding: '2px 6px', borderRadius: 999,
           letterSpacing: '0.04em',

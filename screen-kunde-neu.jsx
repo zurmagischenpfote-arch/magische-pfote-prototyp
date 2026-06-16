@@ -202,7 +202,7 @@ function ScreenKundeNeu() {
                 ].map((s, i) => (
                   <button key={i} style={{
                     background: s.active ? 'var(--plum)' : 'var(--paper-warm)',
-                    color: s.active ? '#F6E8D8' : 'var(--ink-soft)',
+                    color: s.active ? '#FFF0F7' : 'var(--ink-soft)',
                     border: s.active ? 'none' : '1px solid var(--line-soft)',
                     padding: '6px 12px', borderRadius: 999,
                     fontSize: 12, fontWeight: 500, cursor: 'pointer',

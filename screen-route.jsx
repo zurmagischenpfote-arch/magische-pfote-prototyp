@@ -47,7 +47,7 @@ function ScreenRoute({ initialDay = 2, onSettings }) {
                 padding: '12px 0 10px',
                 borderRadius: 16,
                 background: i === selDay ? 'var(--plum)' : 'transparent',
-                color: i === selDay ? '#F6E8D8' : 'inherit',
+                color: i === selDay ? '#FFF0F7' : 'inherit',
                 border: i === selDay ? 'none' : '1px solid var(--line-soft)',
                 cursor: 'pointer',
               }}>
@@ -59,7 +59,7 @@ function ScreenRoute({ initialDay = 2, onSettings }) {
                   {Array.from({ length: Math.min(d.count, 4) }).map((_, j) => (
                     <span key={j} style={{
                       width: 3, height: 3, borderRadius: 2,
-                      background: i === selDay ? '#F6E8D8' : 'var(--plum-soft)',
+                      background: i === selDay ? '#FFF0F7' : 'var(--plum-soft)',
                       opacity: i === selDay ? 0.8 : 0.4
                     }} />
                   ))}
@@ -100,7 +100,7 @@ function ScreenRoute({ initialDay = 2, onSettings }) {
               border: 'none', padding: '10px 16px', borderRadius: 999,
               fontSize: 12, fontWeight: 600, cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: 6,
-              boxShadow: '0 6px 16px rgba(31,20,16,0.25)',
+              boxShadow: '0 6px 16px rgba(26,16,37,0.25)',
             }}>
               <Icon name="sparkle" size={14} color="var(--gold)" />
               Optimieren
@@ -111,13 +111,13 @@ function ScreenRoute({ initialDay = 2, onSettings }) {
         {/* Summary card */}
         <div style={{ padding: '0 22px 18px' }}>
           <div style={{
-            background: 'linear-gradient(165deg, #5C2D43, var(--plum) 35%, var(--plum-deep))',
-            borderRadius: 22, padding: '16px 20px', color: '#F6E8D8',
+            background: 'linear-gradient(165deg, #b84d94, var(--plum) 35%, var(--plum-deep))',
+            borderRadius: 22, padding: '16px 20px', color: '#FFF0F7',
             display: 'flex', alignItems: 'center', justifyContent: 'space-between',
             boxShadow:
               'inset 0 1px 0 rgba(255,255,255,0.12),' +
               ' inset 0 0 0 1px rgba(255,255,255,0.04),' +
-              ' 0 12px 28px rgba(45,19,32,0.18)',
+              ' 0 12px 28px rgba(26,16,37,0.18)',
             position: 'relative', overflow: 'hidden',
           }}>
             <div style={{
@@ -134,7 +134,7 @@ function ScreenRoute({ initialDay = 2, onSettings }) {
               </div>
             </div>
             <button style={{
-              background: '#F6E8D8', color: 'var(--plum-deep)',
+              background: '#FFF0F7', color: 'var(--plum-deep)',
               border: 'none', height: 44, width: 44, borderRadius: 22,
               display: 'grid', placeItems: 'center', cursor: 'pointer'
             }}>
@@ -246,7 +246,7 @@ function MapPlaceholder() {
       <path d="M-20 100 C 60 80, 140 130, 220 110 S 380 90, 400 110" stroke="#B6CBD9" strokeWidth="14" fill="none" strokeLinecap="round" />
 
       {/* roads — grid lines */}
-      <g stroke="#FAF5EE" strokeWidth="6" strokeLinecap="round">
+      <g stroke="#f7edf2" strokeWidth="6" strokeLinecap="round">
         <line x1="0" y1="70" x2="360" y2="70" />
         <line x1="0" y1="140" x2="360" y2="140" />
         <line x1="80" y1="0" x2="80" y2="220" />
@@ -256,7 +256,7 @@ function MapPlaceholder() {
 
       {/* dotted route */}
       <path d="M40 180 L 100 140 L 100 70 L 180 70 L 200 50 L 290 50 L 290 120 L 260 140 L 220 140 L 200 170 L 130 170"
-        stroke="#4D2235" strokeWidth="2.5" fill="none" strokeDasharray="4 5" strokeLinecap="round"/>
+        stroke="#9b3a78" strokeWidth="2.5" fill="none" strokeDasharray="4 5" strokeLinecap="round"/>
 
       {/* pin markers */}
       {[
@@ -268,9 +268,9 @@ function MapPlaceholder() {
         { x: 130, y: 170, n: 6 },
       ].map(m => (
         <g key={m.n} transform={`translate(${m.x},${m.y})`}>
-          <circle r="11" fill={m.current ? "#C97B5C" : "#FAF5EE"} stroke="#4D2235" strokeWidth="1.5" />
+          <circle r="11" fill={m.current ? "#c06878" : "#f7edf2"} stroke="#9b3a78" strokeWidth="1.5" />
           <text textAnchor="middle" y="4" fontSize="11" fontWeight="700"
-                fill={m.current ? "#fff" : "#4D2235"}
+                fill={m.current ? "#fff" : "#9b3a78"}
                 fontFamily="'Instrument Serif', serif">
             {m.n}
           </text>
